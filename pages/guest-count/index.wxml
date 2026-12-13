@@ -1,0 +1,36 @@
+<view class="nova-page gc">
+  <t-navbar wx:if="{{mode === 'change'}}" title="用餐人数" left-arrow bind:go-back="onNavBack" fixed="{{false}}" />
+  <t-navbar wx:else title="用餐人数" fixed="{{false}}" />
+
+  <view class="gc-hero">
+    <view class="gc-store-row">
+      <view class="gc-logo">N</view>
+      <view class="gc-store-info">
+        <text class="gc-store">{{storeName}}</text>
+        <text class="gc-store-sub">正在营业</text>
+      </view>
+      <view wx:if="{{tableName}}" class="gc-table-chip"><text>桌号 </text><text class="gc-table-name">{{tableName}}</text></view>
+    </view>
+    <view class="gc-title">几位用餐？</view>
+    <view class="gc-sub">选好人数再点餐，方便门店备餐具和出餐</view>
+  </view>
+
+  <view class="gc-grid">
+    <view wx:for="{{quickCounts}}" wx:key="*this" class="gc-tile-wrap">
+      <view class="gc-tile {{selected === item ? 'gc-tile--on' : ''}}" data-count="{{item}}" bindtap="onSelect">
+        <text class="gc-num">{{item}}</text>
+        <text class="gc-unit">人</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="gc-stepper-card">
+    <text class="gc-stepper-label">人数调整 <text class="gc-stepper-hint">（最多 20 人）</text></text>
+    <t-stepper value="{{selected > 0 ? selected : 1}}" min="1" max="20" bind:change="onStepperChange" />
+  </view>
+
+  <view class="gc-foot">
+    <t-button block theme="primary" size="large" bindtap="onStart">{{mode === 'change' ? '确认人数' : '开始点餐'}}{{selected ? ' ' + selected + ' 人' : ''}}</t-button>
+    <text class="gc-note">人数只是给门店备餐参考，点餐后在确认订单页还能改</text>
+  </view>
+</view>

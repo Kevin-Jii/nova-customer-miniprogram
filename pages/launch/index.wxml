@@ -1,0 +1,15 @@
+<view class="nova-page launch">
+  <t-navbar title="Nova 点餐" fixed="{{false}}" />
+  <view wx:if="{{loading}}" class="launch-center">
+    <t-loading theme="circular" size="48rpx" text="正在打开菜单…" />
+  </view>
+  <view wx:elif="{{error}}" class="launch-center">
+    <t-empty description="{{error}}" />
+    <t-button theme="primary" size="large" bindtap="onRetry">重试</t-button>
+  </view>
+  <view wx:else class="launch-center">
+    <view class="launch-logo">N</view>
+    <t-empty description="请扫描桌上的二维码开始点餐" />
+    <t-button wx:if="{{devEntry}}" theme="primary" size="large" bindtap="onDevEnter">调试进店（输入桌码 token）</t-button>
+  </view>
+</view>

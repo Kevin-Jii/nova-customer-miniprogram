@@ -1,0 +1,30 @@
+{
+  "description": "Nova 点餐：堂食扫码点餐微信小程序",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "libVersion": "3.7.0",
+  "appid": "wx68d57cf5833222b9",
+  "projectname": "nova-customer-miniprogram",
+  "setting": {
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "compileWorklet": false,
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./"
+      }
+    ],
+    "es6": true,
+    "minified": true,
+    "ignoreUploadUnusedFiles": true,
+    "urlCheck": false
+  },
+  "condition": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  }
+}

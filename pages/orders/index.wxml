@@ -1,0 +1,23 @@
+<view class="nova-page orders">
+  <t-navbar title="我的订单" fixed="{{false}}" />
+  <view wx:if="{{loading}}" class="orders-center"><t-loading theme="circular" size="48rpx" /></view>
+  <view wx:elif="{{empty}}" class="orders-center">
+    <t-empty description="还没有订单" />
+    <t-button theme="primary" bindtap="onGoMenu">去点餐</t-button>
+  </view>
+  <block wx:else>
+    <view class="order-list">
+      <view wx:for="{{orders}}" wx:key="id" class="order-card" data-id="{{item.id}}" bindtap="onOrderTap" hover-class="nova-press">
+        <view class="order-row">
+          <text class="order-no">{{item.orderNo}}</text>
+          <text class="order-status {{item.status === '已完成' ? 'order-status--ok' : ''}} {{item.status === '已取消' ? 'order-status--bad' : ''}}">{{item.status}}</text>
+        </view>
+        <view class="order-row order-sub">
+          <text>{{item.createdAt}}</text>
+          <text class="nova-price">{{item.totalText}}</text>
+        </view>
+      </view>
+    </view>
+    <text wx:if="{{!loggedIn}}" class="orders-tip">当前为游客订单，保存在本机。登录后可跨设备查看。</text>
+  </block>
+</view>

@@ -1,0 +1,57 @@
+/**
+ * Nova 主题：尺寸/字号等非颜色令牌 + TDesign 变量映射。
+ * 颜色一律不在本文件写死：全部取自 styles/palette.wxss 的 --nova-* 变量，
+ * 换配色只改 palette.wxss，组件库与页面自动跟随。
+ * 注意：本文件同时被 WebView 与 Skyline 页面共用，只用两者都支持的 CSS 特性。
+ */
+page {
+  /* —— 非颜色令牌 —— */
+  --nova-radius-sm: 8rpx;
+  --nova-radius-md: 16rpx;
+  --nova-radius-lg: 24rpx;
+  --nova-spacing-xs: 8rpx;
+  --nova-spacing-sm: 16rpx;
+  --nova-spacing-md: 24rpx;
+  --nova-spacing-lg: 32rpx;
+  --nova-font-title: 34rpx;
+  --nova-font-body: 28rpx;
+  --nova-font-caption: 24rpx;
+  --nova-price-font: 32rpx;
+  --nova-safe-bottom: env(safe-area-inset-bottom);
+
+  /* —— TDesign 映射（只引用配色变量） —— */
+  --td-brand-color: var(--nova-accent);
+  --td-brand-color-hover: var(--nova-accent-soft);
+  --td-brand-color-active: var(--nova-accent-pressed);
+  --td-brand-color-focus: var(--nova-accent-soft);
+  --td-brand-color-disabled: var(--nova-disabled);
+  --td-brand-color-light: var(--nova-accent-soft);
+  --td-brand-color-light-hover: var(--nova-border);
+  --td-warning-color: var(--nova-accent);
+  --td-error-color: var(--nova-danger);
+  --td-success-color: var(--nova-success);
+  --td-text-color-primary: var(--nova-text);
+  --td-text-color-secondary: var(--nova-text-secondary);
+  --td-text-color-placeholder: var(--nova-text-placeholder);
+  --td-bg-color-page: var(--nova-bg);
+  --td-bg-color-container: var(--nova-surface);
+  --td-component-border: var(--nova-border);
+  --td-radius-default: var(--nova-radius-sm);
+  --td-radius-medium: var(--nova-radius-md);
+  --td-radius-large: var(--nova-radius-lg);
+  --td-radius-extra-large: 24rpx;
+  --td-font-body-large: 32rpx;
+  --td-font-body-medium: var(--nova-font-body);
+  --td-font-body-small: var(--nova-font-caption);
+  --td-button-primary-bg-color: var(--nova-accent);
+  --td-button-primary-border-color: var(--nova-accent);
+  --td-button-primary-active-bg-color: var(--nova-accent-pressed);
+  --td-button-primary-active-border-color: var(--nova-accent-pressed);
+  --td-tab-bar-color: var(--nova-text-secondary);
+  --td-tab-bar-active-color: var(--nova-accent);
+  --td-navbar-bg-color: var(--nova-surface);
+  --td-navbar-color: var(--nova-text);
+  --td-search-bg-color: var(--nova-surface-alt);
+  --td-side-bar-active-color: var(--nova-accent);
+  --td-stepper-color: var(--nova-accent);
+}

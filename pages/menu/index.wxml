@@ -1,0 +1,172 @@
+<view class="nova-page menu-page">
+  <t-navbar title="点餐" fixed="{{false}}" />
+  <view wx:if="{{banners.length}}" class="menu-banner">
+    <swiper wx:if="{{banners.length > 1}}" class="menu-banner-swiper" indicator-dots circular autoplay interval="4000">
+      <swiper-item wx:for="{{banners}}" wx:key="*this">
+        <image class="menu-banner-img" src="{{item}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+    <image wx:else class="menu-banner-img" src="{{banners[0]}}" mode="aspectFill" />
+  </view>
+  <view class="menu-head">
+    <view class="menu-store-row">
+      <text class="menu-store">{{storeName}}</text>
+      <text wx:if="{{tableName}}" class="chip chip--accent">{{tableName}} 桌</text>
+      <text wx:if="{{guestCount}}" class="chip chip--ghost">{{guestCount}} 人</text>
+      <text wx:if="{{guestCount}}" class="menu-edit-guests" bindtap="onEditGuests">修改</text>
+    </view>
+    <view class="menu-search"><t-search value="{{keyword}}" placeholder="搜索菜品" bind:change="onSearchChange" /></view>
+  </view>
+
+  <view wx:if="{{loading}}" class="menu-skel">
+    <view class="skel-row"><view class="skel-img"></view><view class="skel-lines"><view class="skel-line skel-line--lg"></view><view class="skel-line"></view></view></view>
+    <view class="skel-row"><view class="skel-img"></view><view class="skel-lines"><view class="skel-line skel-line--lg"></view><view class="skel-line"></view></view></view>
+    <view class="skel-row"><view class="skel-img"></view><view class="skel-lines"><view class="skel-line skel-line--lg"></view><view class="skel-line"></view></view></view>
+    <view class="skel-row"><view class="skel-img"></view><view class="skel-lines"><view class="skel-line skel-line--lg"></view><view class="skel-line"></view></view></view>
+  </view>
+  <view wx:elif="{{error}}" class="menu-center">
+    <t-empty description="{{error}}" />
+    <t-button theme="primary" bindtap="refreshMenu">重新加载</t-button>
+  </view>
+  <view wx:else class="menu-body">
+    <scroll-view class="cat-rail" scroll-y scroll-into-view="{{catIntoView}}" scroll-with-animation>
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        id="cat-{{item.id}}"
+        class="cat-item {{activeCategoryId === item.id ? 'cat-item--on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onCategoryTap"
+      >
+        <view wx:if="{{activeCategoryId === item.id}}" class="cat-mark"></view>
+        <text class="cat-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+    <scroll-view class="menu-list" scroll-y scroll-into-view="{{listIntoView}}" scroll-with-animation bindscroll="onListScroll">
+      <view wx:if="{{sections.length === 0}}" class="menu-empty"><t-empty description="没有找到菜品" /></view>
+      <view wx:for="{{sections}}" wx:key="id" id="sec-{{item.id}}" class="menu-section-block">
+        <text class="menu-section">{{item.name}}</text>
+        <view wx:for="{{item.products}}" wx:for-item="dish" wx:key="id" class="dish {{dish.soldOut ? 'dish--off' : ''}}" data-id="{{dish.id}}" bindtap="onProductTap">
+          <image wx:if="{{dish.imageUrl}}" class="dish-img" src="{{dish.imageUrl}}" mode="aspectFill" />
+          <view wx:else class="dish-img dish-img--ph"><text>{{dish.name[0]}}</text></view>
+          <view class="dish-info">
+            <text class="dish-name" max-lines="2" overflow="ellipsis">{{dish.name}}</text>
+            <text wx:if="{{dish.description}}" class="dish-desc" max-lines="1" overflow="ellipsis">{{dish.description}}</text>
+            <view class="dish-bottom">
+              <view class="dish-price">
+                <text class="dish-yen">¥</text>
+                <text class="dish-num">{{dish.priceNum}}</text>
+              </view>
+              <text wx:if="{{dish.soldOut}}" class="dish-soldout">已售罄</text>
+              <view wx:elif="{{dish.needsSpec}}" class="dish-hit" data-id="{{dish.id}}" catchtap="onProductTap" hover-class="nova-press">
+                <view class="dish-add">+</view>
+                <text wx:if="{{dish.cartQty}}" class="dish-badge">{{dish.cartQty}}</text>
+              </view>
+              <view wx:else class="dish-step">
+                <view wx:if="{{dish.cartQty}}" class="dish-hit" data-id="{{dish.id}}" catchtap="onInlineMinus" hover-class="nova-press">
+                  <view class="dish-add dish-add--quiet">-</view>
+                </view>
+                <text wx:if="{{dish.cartQty}}" class="dish-qty">{{dish.cartQty}}</text>
+                <view id="plus-{{dish.id}}" class="dish-hit" data-id="{{dish.id}}" catchtap="onInlinePlus" hover-class="nova-press">
+                  <view class="dish-add">+</view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="menu-list-pad"></view>
+    </scroll-view>
+  </view>
+
+  <view class="cart-bar">
+    <view class="cart-main" bindtap="onOpenCart" hover-class="nova-press">
+      <view class="cart-icon">
+        <text>购</text>
+        <text wx:if="{{cartCount}}" class="cart-badge">{{cartCount}}</text>
+      </view>
+      <view class="cart-info">
+        <text class="cart-amount">{{cartAmountText}}</text>
+        <text class="cart-count-text">{{cartCount ? '已选 ' + cartCount + ' 件' : '还没有选菜'}}</text>
+      </view>
+    </view>
+    <view class="cart-go {{cartCount ? '' : 'cart-go--off'}}" bindtap="onGoCheckout" hover-class="nova-press">去结算</view>
+  </view>
+
+  <t-popup visible="{{cartVisible}}" placement="bottom" bind:visible-change="onCartClose">
+    <view class="sheet">
+      <view class="sheet-head">
+        <text class="sheet-title">已选菜品</text>
+        <text class="sheet-clear" bindtap="onClearCart">清空</text>
+      </view>
+      <scroll-view class="sheet-scroll" style="height: {{cartSheetHeight}}" scroll-y>
+        <view wx:for="{{cartLines}}" wx:key="key" class="line">
+          <view class="line-thumb">
+            <image wx:if="{{item.hasImage}}" class="line-img" src="{{item.thumb}}" mode="aspectFill" />
+            <text wx:else>{{item.thumb}}</text>
+          </view>
+          <view class="line-info">
+            <text class="line-name" max-lines="1" overflow="ellipsis">{{item.name}}</text>
+            <text wx:if="{{item.specText}}" class="line-spec" max-lines="1" overflow="ellipsis">{{item.specText}}</text>
+          </view>
+          <view class="line-right">
+            <text class="line-price">{{item.amountText}}</text>
+            <t-stepper value="{{item.qty}}" min="0" max="99" data-key="{{item.key}}" bind:change="onCartQtyChange" />
+          </view>
+        </view>
+      </scroll-view>
+      <view class="sheet-foot">
+        <text class="sheet-total">{{cartAmountText}}</text>
+        <view class="cart-go" bindtap="onGoCheckout" hover-class="nova-press">去结算</view>
+      </view>
+    </view>
+  </t-popup>
+
+  <t-popup visible="{{detailVisible}}" placement="bottom" bind:visible-change="onDetailClose">
+    <view class="sheet">
+      <scroll-view class="sheet-scroll" scroll-y>
+        <image wx:if="{{detailImage}}" class="detail-img" src="{{detailImage}}" mode="aspectFill" />
+        <text class="detail-name">{{detailName}}</text>
+        <view wx:for="{{detailGroups}}" wx:key="id" class="detail-group">
+          <view class="detail-label-row">
+            <text class="detail-label">{{item.name}}</text>
+            <text wx:if="{{item.required}}" class="detail-req">必选</text>
+          </view>
+          <view class="chip-row">
+            <view
+              wx:for="{{item.chips}}"
+              wx:for-item="chip"
+              wx:key="id"
+              class="opt {{chip.selected ? 'opt--on' : ''}}"
+              data-group-id="{{item.id}}"
+              data-chip-id="{{chip.id}}"
+              data-multi="{{item.multi}}"
+              catchtap="onChipTap"
+              hover-class="nova-press"
+            >
+              <text>{{chip.name}}</text>
+              <text wx:if="{{chip.extra}}" class="opt-extra"> {{chip.extra}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="detail-foot">
+        <t-stepper value="{{detailQty}}" min="1" max="99" bind:change="onDetailQtyChange" />
+        <text class="nova-price detail-price">{{detailPriceText}}</text>
+        <view id="detail-add">
+          <t-button theme="primary" disabled="{{!detailCanAdd}}" bindtap="onAddToCart">加入购物车</t-button>
+        </view>
+      </view>
+    </view>
+  </t-popup>
+
+  <view
+    wx:for="{{flies}}"
+    wx:key="id"
+    class="fly-ball"
+    style="left:{{item.left}}px;top:{{item.top}}px;"
+    animation="{{item.animX}}"
+  >
+    <view class="fly-dot" animation="{{item.animY}}"></view>
+  </view>
+</view>

@@ -1,0 +1,1 @@
+{ "desc": "Nova 顾客点餐小程序", "rules": [{ "action": "disallow", "page": "*" }] }

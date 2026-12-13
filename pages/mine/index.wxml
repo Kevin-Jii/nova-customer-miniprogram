@@ -1,0 +1,19 @@
+<view class="nova-page mine">
+  <t-navbar title="我的" fixed="{{false}}" />
+  <view class="mine-head">
+    <block wx:if="{{loggedIn}}">
+      <t-avatar image="{{avatarUrl}}" size="96rpx" />
+      <text class="mine-name">{{nickname}}</text>
+    </block>
+    <block wx:else>
+      <text class="mine-name">游客点餐中</text>
+    </block>
+  </view>
+  <t-cell-group title="当前桌台">
+    <t-cell title="门店" note="{{storeName || '未扫码'}}" />
+    <t-cell title="桌号" note="{{tableName || '-'}}" />
+  </t-cell-group>
+  <view class="mine-actions">
+    <t-button block variant="outline" bindtap="onGoMenu">去点餐</t-button>
+  </view>
+</view>

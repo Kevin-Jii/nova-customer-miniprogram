@@ -1,0 +1,50 @@
+<view class="nova-page checkout">
+  <t-navbar title="确认订单" left-arrow bind:go-back="onNavBack" fixed="{{false}}" />
+  <view wx:if="{{empty}}" class="checkout-empty">
+    <t-empty description="购物车是空的" />
+    <t-button theme="primary" bindtap="onGoMenu">去点餐</t-button>
+  </view>
+  <view wx:else class="checkout-body">
+    <view class="co-card">
+      <view wx:if="{{tableName}}" class="co-row">
+        <text class="co-k">桌号</text>
+        <text class="co-strong">{{tableName}}</text>
+      </view>
+      <view class="co-row">
+        <text class="co-k">用餐人数</text>
+        <t-stepper value="{{guestCount}}" min="1" max="20" bind:change="onGuestCountChange" />
+      </view>
+    </view>
+
+    <view class="co-card">
+      <view class="co-card-title">订单明细</view>
+      <view wx:for="{{items}}" wx:key="key" class="co-item">
+        <view class="co-thumb"><text>{{item.name[0]}}</text></view>
+        <view class="co-info">
+          <text class="co-name" max-lines="1" overflow="ellipsis">{{item.name}}</text>
+          <text class="co-spec" max-lines="1" overflow="ellipsis">{{item.skuName}}{{item.specText ? ' ' + item.specText : ''}}</text>
+        </view>
+        <view class="co-right">
+          <text class="co-price">{{item.amountText}}</text>
+          <t-stepper value="{{item.qty}}" min="0" max="99" data-index="{{index}}" bind:change="onItemQtyChange" />
+        </view>
+      </view>
+    </view>
+
+    <view class="co-card">
+      <view class="co-remark">
+        <t-textarea value="{{remark}}" placeholder="备注：口味、忌口等（选填）" maxlength="100" bind:change="onRemarkChange" />
+      </view>
+    </view>
+
+    <view class="checkout-actions">
+      <view class="co-total-row">
+        <text class="co-total-label">合计</text>
+        <text class="nova-price co-total">{{totalText}}</text>
+      </view>
+      <t-button block theme="primary" size="large" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmitAndPay">提交并支付</t-button>
+      <view class="checkout-later" bindtap="onSubmitOnly">先下单，稍后支付</view>
+      <text class="checkout-note">金额以门店核算为准。支付不需要登录。</text>
+    </view>
+  </view>
+</view>

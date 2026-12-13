@@ -1,0 +1,12 @@
+@import "./styles/palette.wxss";
+@import "./styles/theme.wxss";
+
+page {
+  background-color: var(--nova-bg);
+  color: var(--nova-text);
+  font-size: var(--nova-font-body);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.nova-price { color: var(--nova-accent); font-weight: 600; }
+.nova-page { min-height: 100vh; background-color: var(--nova-bg); }
+.nova-press { opacity: 0.82; }

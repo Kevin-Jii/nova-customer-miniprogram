@@ -1,0 +1,24 @@
+/* Skyline 页面：只用 flex/普通选择器，不用 grid/gap 等受限特性；颜色一律取 palette 变量 */
+.gc { display: flex; flex-direction: column; min-height: 100vh; }
+.gc-hero { padding: 40rpx var(--nova-spacing-md) 0; }
+.gc-store-row { display: flex; flex-direction: row; align-items: center; }
+.gc-logo { width: 80rpx; height: 80rpx; border-radius: 16rpx; background-color: var(--nova-brand); color: var(--nova-on-brand); font-size: 36rpx; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-right: var(--nova-spacing-sm); }
+.gc-store-info { display: flex; flex-direction: column; }
+.gc-store { font-size: var(--nova-font-title); font-weight: 700; }
+.gc-store-sub { font-size: var(--nova-font-caption); color: var(--nova-text-secondary); margin-top: 4rpx; }
+.gc-table-chip { margin-left: auto; background-color: var(--nova-accent); color: var(--nova-on-accent); border-radius: 999rpx; padding: 12rpx 24rpx; font-size: 26rpx; font-weight: 600; }
+.gc-table-name { color: var(--nova-on-accent); font-weight: 700; }
+.gc-title { margin-top: 48rpx; font-size: 40rpx; font-weight: 700; }
+.gc-sub { margin-top: 12rpx; color: var(--nova-text-secondary); font-size: var(--nova-font-body); }
+.gc-grid { display: flex; flex-direction: row; flex-wrap: wrap; padding: 30rpx 22rpx 0; }
+.gc-tile-wrap { width: 25%; box-sizing: border-box; padding: 10rpx; }
+.gc-tile { height: 128rpx; border-radius: 16rpx; background-color: var(--nova-surface-alt); display: flex; flex-direction: row; align-items: center; justify-content: center; box-sizing: border-box; }
+.gc-num { font-size: 40rpx; font-weight: 700; }
+.gc-unit { font-size: 24rpx; color: var(--nova-text-secondary); margin-left: 4rpx; }
+.gc-tile--on { background-color: var(--nova-brand); color: var(--nova-on-brand); }
+.gc-tile--on .gc-unit { color: var(--nova-on-brand); }
+.gc-stepper-card { margin: 24rpx var(--nova-spacing-md) 0; background-color: var(--nova-surface); border-radius: 16rpx; padding: 24rpx 32rpx; display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+.gc-stepper-label { color: var(--nova-text-secondary); font-size: var(--nova-font-body); }
+.gc-stepper-hint { color: var(--nova-text-secondary); font-size: var(--nova-font-caption); }
+.gc-foot { margin-top: auto; padding: var(--nova-spacing-md); padding-bottom: calc(var(--nova-spacing-md) + var(--nova-safe-bottom)); display: flex; flex-direction: column; }
+.gc-note { margin-top: var(--nova-spacing-sm); text-align: center; color: var(--nova-text-secondary); font-size: var(--nova-font-caption); }

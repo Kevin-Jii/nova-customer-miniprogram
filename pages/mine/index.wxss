@@ -1,0 +1,5 @@
+.mine-head { display: flex; flex-direction: column; align-items: flex-start; padding: 32rpx 32rpx 8rpx; }
+.mine-name { font-size: 34rpx; font-weight: 700; margin-top: 16rpx; }
+.mine-tip { color: var(--nova-text-secondary); font-size: 24rpx; margin: 12rpx 0 24rpx; }
+.mine-actions { margin: 32rpx; }
+.mine-logout { margin-top: 16rpx; }

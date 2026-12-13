@@ -1,0 +1,22 @@
+.status { display: flex; flex-direction: column; min-height: 100vh; }
+.status-center { padding-top: 200rpx; display: flex; flex-direction: column; align-items: center; }
+.status-body { padding: 0 32rpx calc(32rpx + var(--nova-safe-bottom)); }
+.status-hero { display: flex; flex-direction: column; align-items: center; padding: 40rpx 0 8rpx; }
+.status-mark { width: 96rpx; height: 96rpx; border-radius: 50%; color: var(--nova-on-brand); font-size: 48rpx; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.status-mark--ok { background-color: var(--nova-success); }
+.status-mark--bad { background-color: var(--nova-danger); }
+.status-text { font-size: 40rpx; font-weight: 700; margin-top: 20rpx; }
+.status-no { color: var(--nova-text-secondary); font-size: 24rpx; margin-top: 12rpx; }
+.status-card { background-color: var(--nova-surface); border-radius: 16rpx; padding: 24rpx 28rpx; margin-top: 16rpx; }
+.status-card-title { font-size: 24rpx; font-weight: 600; color: var(--nova-text-secondary); padding-bottom: 8rpx; }
+.status-item { display: flex; flex-direction: row; align-items: center; padding: 18rpx 0; border-bottom: 1rpx solid var(--nova-border); }
+.status-item:last-child { border-bottom: none; }
+.status-info { flex: 1; display: flex; flex-direction: column; }
+.status-name { font-size: 28rpx; font-weight: 600; }
+.status-spec { font-size: 24rpx; color: var(--nova-text-secondary); margin-top: 4rpx; }
+.status-qty { font-size: 24rpx; color: var(--nova-text-secondary); }
+.status-total { justify-content: space-between; }
+.status-total-label { font-size: 28rpx; font-weight: 700; }
+.status-total-val { font-size: 32rpx; font-weight: 700; }
+.status-actions { margin-top: 32rpx; }
+.status-pay { margin-bottom: 16rpx; }

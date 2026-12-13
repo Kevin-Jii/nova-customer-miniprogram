@@ -1,0 +1,17 @@
+{
+  "name": "nova-customer-miniprogram",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nova 点餐：堂食扫码点餐微信小程序（Skyline + TypeScript + TDesign）",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "alova": "^3.5.0",
+    "tdesign-miniprogram": "^1.11.0"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

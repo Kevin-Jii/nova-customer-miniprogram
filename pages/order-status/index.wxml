@@ -1,0 +1,44 @@
+<view class="nova-page status">
+  <t-navbar title="订单状态" left-arrow bind:go-back="onNavBack" fixed="{{false}}" />
+  <view wx:if="{{loading}}" class="status-center"><t-loading theme="circular" size="48rpx" text="加载中…" /></view>
+  <view wx:elif="{{error}}" class="status-center"><t-empty description="{{error}}" /></view>
+  <view wx:elif="{{order}}" class="status-body">
+    <view class="status-hero">
+      <view wx:if="{{order.status === 'completed'}}" class="status-mark status-mark--ok">✓</view>
+      <view wx:elif="{{order.status === 'cancelled'}}" class="status-mark status-mark--bad">×</view>
+      <text class="status-text">{{statusText}}</text>
+      <text class="status-no">订单号 {{order.orderNo}}</text>
+    </view>
+
+    <view wx:if="{{order.status !== 'cancelled'}}" class="status-card">
+      <t-steps value="{{activeStep}}" layout="horizontal" readonly>
+        <t-step-item title="待支付" />
+        <t-step-item title="已支付" />
+        <t-step-item title="制作中" />
+        <t-step-item title="已完成" />
+      </t-steps>
+    </view>
+
+    <view class="status-card">
+      <view class="status-card-title">本单菜品</view>
+      <view wx:for="{{order.items}}" wx:key="skuId" class="status-item">
+        <view class="status-info">
+          <text class="status-name">{{item.name}}</text>
+          <text class="status-spec">{{item.skuName}}</text>
+        </view>
+        <text class="status-qty">×{{item.qty}}</text>
+      </view>
+      <view class="status-item status-total">
+        <text class="status-total-label">应付金额</text>
+        <text class="nova-price status-total-val">{{totalText}}</text>
+      </view>
+    </view>
+
+    <view class="status-actions">
+      <view wx:if="{{order.status === 'pending_payment'}}" class="status-pay">
+        <t-button block theme="primary" size="large" loading="{{paying}}" bindtap="onPay">立即支付</t-button>
+      </view>
+      <t-button block size="large" variant="outline" bindtap="onBackToMenu">返回点餐</t-button>
+    </view>
+  </view>
+</view>

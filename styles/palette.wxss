@@ -1,0 +1,32 @@
+/**
+ * Nova 点餐小程序 · 配色总表（全项目唯一的颜色来源）
+ * ============================================================
+ * 规则：
+ * 1. 所有页面/组件只能引用这里的 --nova-* 颜色变量，不许在页面 WXSS 里写死色值。
+ * 2. theme.wxss 里的 TDesign 覆盖也只引用这里的变量，组件库自动跟随配色。
+ * 3. 新增配色：把下面「默认配色」整段复制一份，改成 .palette-<名字> 选择器，
+ *    只改色值、变量名一个不许动；切换时给页面根 view 加上对应 class 即可整段覆盖。
+ */
+
+/* —— 默认配色：冷白 + 柿红（2026-12-13） —— */
+page {
+  --nova-brand: #C73E32;            /* 柿红：选中块、标识、主色 */
+  --nova-brand-soft: #FDECEA;       /* 柿红浅底 */
+  --nova-on-brand: #FFFFFF;         /* 柿红底上的文字 */
+  --nova-brand-active: #A83228;     /* 柿红按下 */
+  --nova-disabled: #C5C8CE;
+  --nova-accent: #C73E32;           /* 价格、加购、主按钮、当前分类 */
+  --nova-accent-pressed: #A83228;
+  --nova-accent-soft: #FDECEA;      /* 选中芯片浅底 */
+  --nova-accent-deep: #9E2B22;      /* 浅底上的柿红字 */
+  --nova-on-accent: #FFFFFF;
+  --nova-success: #1F8A4C;
+  --nova-danger: #9E2B22;           /* 售罄、错误。深于价格红，避免和标价混在一起 */
+  --nova-bg: #F3F4F6;               /* 冷灰页面底 */
+  --nova-surface: #FFFFFF;
+  --nova-surface-alt: #EEF0F3;      /* 分类栏、未选中人数块、搜索底 */
+  --nova-text: #1A1D23;
+  --nova-text-secondary: #5E6570;
+  --nova-text-placeholder: #5E6570; /* 与次文字同色，保证浅底上可读 */
+  --nova-border: #E4E7EC;
+}

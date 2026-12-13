@@ -1,0 +1,12 @@
+.launch-center {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--nova-spacing-lg);
+}
+.launch-login { margin-top: 48rpx; display: flex; flex-direction: column; align-items: center; }
+.launch-tip { color: var(--nova-text-secondary); font-size: var(--nova-font-caption); margin-bottom: var(--nova-spacing-sm); }
+
+.launch-logo { width: 96rpx; height: 96rpx; border-radius: 16rpx; background-color: var(--nova-brand); color: var(--nova-on-brand); font-size: 44rpx; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 32rpx; }
